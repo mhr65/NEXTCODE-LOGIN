@@ -1,0 +1,261 @@
+/* ===========================================
+   TEMA GLOBAL (Adaptado do Clove Dashboard)
+============================================ */
+:root {
+  --bg: #0A0A12;
+  --bg-secondary: #16101c;
+  --surface: rgba(30, 16, 40, 0.6); /* Fundo do card com transparência */
+  
+  --accent: #C03CFF;       /* Magenta principal */
+  --accent-hover: #7D2BC9; /* Hover mais escuro */
+  --accent-glow: rgba(192, 60, 255, 0.4); /* Sombra do botão */
+
+  --highlight: #8AF8FF;    /* Ciano */
+  
+  --text-main: #ffffff;
+  --text-soft: #b9a8d6;
+  --success-color: #00ff9d;
+  --error-color: #ff5577;
+
+  --card-radius: 18px;
+  --border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text-main);
+  /* Novo fundo degradê adaptado do tema Clove */
+  background: radial-gradient(circle at 30% 20%, #3A124A 0%, #0A0A12 85%);
+  overflow: hidden;
+}
+
+/* =====================================
+   CONTAINER PRINCIPAL
+===================================== */
+.auth-container {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =====================================
+   CARD PRINCIPAL (auth-box)
+===================================== */
+.auth-box {
+  width: 400px;
+  max-width: 90vw;
+  padding: 40px;
+  border-radius: var(--card-radius);
+  text-align: center;
+  
+  /* Estilo visual com transparência e brilho */
+  background: var(--surface);
+  border: 1px solid rgba(192, 60, 255, 0.32);
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 0 24px rgba(192, 60, 255, 0.18),
+    0 0 16px rgba(122, 42, 201, 0.15);
+
+  display: none;
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+.auth-box.active {
+  display: block;
+}
+
+/* =====================================
+   HEADER & LOGO
+===================================== */
+.auth-header {
+  margin-bottom: 28px;
+}
+
+.auth-logo {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  background: var(--accent);
+  color: #9fffd6; /* Cor clara para contraste com o fundo transparente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: 900;
+  
+  /* Propriedades do Glassmorphism */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); /* Sombra mais suave */
+  backdrop-filter: blur(10px); /* O principal efeito de desfoque */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Borda sutil para o efeito de vidro */
+}
+
+.auth-header h2 {
+  color: var(--text-main);
+  margin-bottom: 6px;
+  font-size: 1.8rem;
+}
+
+.auth-sub {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+/* =====================================
+   INPUTS COM ÍCONES
+===================================== */
+.input-group {
+    position: relative;
+    margin: 14px 0;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-soft);
+    font-size: 1rem;
+    pointer-events: none; /* Permite clicar no input por trás do ícone */
+}
+
+.auth-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 14px 14px 44px; /* Aumenta o padding esquerdo para o ícone */
+  border-radius: 10px;
+  font-size: 1rem;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(192, 60, 255, 0.25);
+  color: var(--text-main);
+  box-shadow: inset 0 0 12px rgba(192, 60, 255, 0.10);
+
+  transition: 0.25s ease;
+}
+
+.auth-input::placeholder {
+  color: rgba(255, 220, 255, 0.55);
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(192, 60, 255, 0.10);
+  box-shadow: 0 0 14px rgba(192, 60, 255, 0.35);
+}
+
+/* Ajusta o ícone ao focar */
+.input-group:focus-within .input-icon {
+    color: var(--highlight);
+}
+
+/* =====================================
+   BOTÃO (btn-primary - Novo Padrão)
+===================================== */
+.auth-btn.btn-primary {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 14px;
+  margin-top: 14px;
+
+  border-radius: 12px;
+  border: none;
+
+  background: var(--accent);
+  color: #1c0a29; /* Cor escura para contraste */
+
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: 0.25s ease;
+  box-shadow: 0 4px 15px var(--accent-glow); /* Sombra mais suave */
+}
+
+.auth-btn.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--accent-glow); /* Sombra mais intensa no hover */
+}
+
+
+/* =====================================
+   LINKS
+===================================== */
+.auth-links {
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+
+.auth-links a {
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: 0.25s;
+  margin: 0 8px;
+}
+
+.auth-links a:hover {
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(192, 60, 255, 0.55);
+}
+
+/* =====================================
+   MENSAGENS
+===================================== */
+.auth-error,
+.auth-success {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.auth-error {
+  background: rgba(255, 70, 110, 0.18);
+  border: 1px solid rgba(255, 70, 110, 0.45);
+  color: var(--error-color);
+}
+
+.auth-success {
+  background: rgba(0, 255, 157, 0.18);
+  border: 1px solid rgba(0, 255, 157, 0.45);
+  color: var(--success-color);
+}
+
+/* =====================================
+   ANIMAÇÕES
+===================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+@media (max-width: 480px) {
+  .auth-box {
+    padding: 30px;
+  }
+  .auth-header h2 {
+      font-size: 1.6rem;
+  }
+}

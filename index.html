@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso NextCode</title>
+  
+  <!-- Ícones do Font Awesome (como no novo index.html) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  <!-- Estilo de Autenticação Adaptado ao Tema Clove -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Container principal, alinhando ao centro da tela (novo estilo) -->
+  <div class="auth-container">
+
+    <!-- TELA DE LOGIN -->
+    <section id="tela-login" class="auth-box active">
+      <div class="auth-header">
+        <!-- Logo e Título com o novo design -->
+        <div class="auth-logo"><i class="fa-solid fa-code"></i></div>
+        <h2>NextCode</h2>
+        <p class="auth-sub">Acesse sua conta para continuar</p>
+      </div>
+
+      <div id="msgLogin"></div>
+      <div class="input-group">
+        <i class="fa-solid fa-envelope input-icon"></i>
+        <input id="loginEmail" class="auth-input" type="email" placeholder="E-mail">
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-lock input-icon"></i>
+        <input id="loginSenha" class="auth-input" type="password" placeholder="Senha">
+      </div>
+
+      <button class="auth-btn btn-primary" onclick="fazerLogin()">Entrar</button>
+
+      <div class="auth-links">
+        <a href="#" onclick="trocarTela('tela-registro')">Criar conta</a> | 
+        <a href="#" onclick="trocarTela('tela-recuperar')">Esqueci minha senha</a>
+      </div>
+    </section>
+
+    <!-- TELA DE REGISTRO -->
+    <section id="tela-registro" class="auth-box">
+      <div class="auth-header">
+        <h2>Criar Nova Conta</h2>
+      </div>
+      <div id="msgRegister"></div>
+      <div class="input-group">
+        <i class="fa-solid fa-user input-icon"></i>
+        <input id="regNome" class="auth-input" type="text" placeholder="Nome completo">
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-envelope input-icon"></i>
+        <input id="regEmail" class="auth-input" type="email" placeholder="E-mail">
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-lock input-icon"></i>
+        <input id="regSenha" class="auth-input" type="password" placeholder="Senha (mín. 8 caracteres, número e maiúscula)">
+      </div>
+      
+      <button class="auth-btn btn-primary" onclick="registrarUsuario()">Registrar</button>
+      
+      <div class="auth-links">
+        <a href="#" onclick="trocarTela('tela-login')">Já tenho conta</a>
+      </div>
+    </section>
+
+    <!-- TELA DE RECUPERAR SENHA -->
+    <section id="tela-recuperar" class="auth-box">
+      <div class="auth-header">
+        <h2>Recuperar Senha</h2>
+        <p class="auth-sub">Enviaremos um link de recuperação para o seu e-mail.</p>
+      </div>
+      <div id="msgRec"></div>
+      <div class="input-group">
+        <i class="fa-solid fa-at input-icon"></i>
+        <input id="recEmail" class="auth-input" type="email" placeholder="Digite seu e-mail">
+      </div>
+      <button class="auth-btn btn-primary" onclick="recuperarSenha()">Enviar link</button>
+      <div class="auth-links">
+        <a href="#" onclick="trocarTela('tela-login')">Voltar ao Login</a>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
